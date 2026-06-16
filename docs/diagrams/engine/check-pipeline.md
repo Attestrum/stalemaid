@@ -1,8 +1,8 @@
 ---
 title: "stalemaid check pipeline: discover diagrams, run five checks, report"
 models: "src/index.ts, src/cli.ts, src/checks.ts, src/report.ts"
-source_of_truth: diagram
-last_verified: bootstrap 2026-06-15
+source_of_truth: code
+last_verified: 7ce5b41 2026-06-15
 diagram_type: flowchart
 ---
 

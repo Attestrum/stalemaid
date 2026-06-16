@@ -1,8 +1,8 @@
 ---
 title: "Freshness check: last_verified SHA within rolling commit window, bootstrap rule"
 models: "src/checks.ts, src/git.ts"
-source_of_truth: diagram
-last_verified: bootstrap 2026-06-15
+source_of_truth: code
+last_verified: 7ce5b41 2026-06-15
 diagram_type: flowchart
 ---
 
