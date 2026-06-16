@@ -23,13 +23,12 @@ stalemaid: 5 checks run, 1 failure(s)
 
 ## Why this exists
 
-Diagrams-as-code rots the moment the code moves and the diagram doesn't. Existing tools
-either fingerprint staleness after merge ([Drift](https://github.com/fiberplane/drift)),
-auto-fix instead of failing ([Swimm](https://swimm.io)), or only watch markdown specs —
-**none gate mermaid diagrams on a deterministic git co-change check in the PR itself.**
-That seam is what stalemaid fills. See
-[`docs/DECISION-diagram-cochange-gate.md`](docs/DECISION-diagram-cochange-gate.md) for the
-full reasoning and the alternatives considered.
+Diagrams-as-code rot the moment the code moves and the diagram doesn't — and a stale diagram
+is worse than none, because people trust it. Most documentation-freshness tooling flags
+staleness after a change has merged, or regenerates docs automatically. stalemaid instead
+makes **co-change a pre-merge gate**: if a pull request touches code a diagram declares it
+models, the diagram has to change in the same PR or the build fails. See
+[`docs/how-stalemaid-works.md`](docs/how-stalemaid-works.md) for the full walkthrough.
 
 ## How it works
 
