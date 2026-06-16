@@ -1,0 +1,51 @@
+{
+  "name": "stalemaid",
+  "version": "0.1.0",
+  "description": "CI gate that fails a PR when code a mermaid diagram models changes but the diagram does not. Your architecture diagrams can't silently lie.",
+  "keywords": [
+    "mermaid",
+    "diagrams",
+    "documentation",
+    "drift",
+    "docs-as-code",
+    "ci",
+    "linter",
+    "github-action"
+  ],
+  "license": "(Apache-2.0 OR MIT)",
+  "author": "Austin Munday",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "stalemaid": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  },
+  "optionalDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

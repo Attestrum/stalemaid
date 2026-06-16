@@ -1,0 +1,41 @@
+name: "stalemaid"
+description: "Fail a PR when code a mermaid diagram models changes but the diagram does not."
+branding:
+  icon: "git-pull-request"
+  color: "purple"
+inputs:
+  root:
+    description: "Directory to scan for diagram .md files."
+    required: false
+    default: "docs/diagrams"
+  base:
+    description: "Git base ref for drift detection. Defaults to the PR base (origin/$GITHUB_BASE_REF)."
+    required: false
+    default: ""
+  strict:
+    description: "Treat warnings as errors."
+    required: false
+    default: "false"
+  skip-mermaid:
+    description: "Skip the mermaid-parse check (avoids needing a browser in CI)."
+    required: false
+    default: "false"
+  version:
+    description: "npm version or dist-tag of stalemaid to run."
+    required: false
+    default: "latest"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        BASE="${{ inputs.base }}"
+        if [ -z "$BASE" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+          BASE="origin/${GITHUB_BASE_REF}"
+        fi
+        ARGS=(check --root "${{ inputs.root }}")
+        [ "${{ inputs.strict }}" = "true" ] && ARGS+=(--strict)
+        [ "${{ inputs.skip-mermaid }}" = "true" ] && ARGS+=(--skip-mermaid)
+        echo "stalemaid: base='${BASE:-<staged>}' args='${ARGS[*]}'"
+        STALEMAID_BASE="$BASE" npx -y "stalemaid@${{ inputs.version }}" "${ARGS[@]}"

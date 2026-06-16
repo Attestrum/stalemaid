@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Drift + freshness read git history; full depth is required.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  # Dogfood: stalemaid governs its own diagrams. mermaid parsing needs a browser,
+  # so we skip Check 1 here and rely on the local render+eyeball workflow instead.
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run build
+      - name: stalemaid self-check
+        env:
+          STALEMAID_BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
+        run: node dist/cli.js check --root docs/diagrams --skip-mermaid
