@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stalemaid-logo-dark.png">
+    <img alt="stalemaid" src="assets/stalemaid-logo.png" width="440">
+  </picture>
+</p>
+
 # stalemaid
 
 **Your architecture diagrams can't silently lie.**
